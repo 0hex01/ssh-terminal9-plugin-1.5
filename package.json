@@ -1,6 +1,6 @@
 {
   "name": "@0hex01/ssh-terminal9-plugin",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "PuTTY-style multi-protocol terminal plugin for Terminal9: the PuTTY 0.83 config box driving real ssh, telnet, socat and nc backends <https://terminal9.neocities.org/ssh.html>",
   "bin": {
     "sshterm": "./sshterm",
@@ -22,7 +22,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0hex01/ssh-terminal9-plugin-1.4.git"
+    "url": "git+https://github.com/0hex01/ssh-terminal9-plugin-1.5.git"
   },
   "keywords": [
     "terminal9",
@@ -35,7 +35,7 @@
   "author": "0hex01 (Michael McClure)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/0hex01/ssh-terminal9-plugin-1.4/issues"
+    "url": "https://github.com/0hex01/ssh-terminal9-plugin-1.5/issues"
   },
   "homepage": "https://terminal9.neocities.org/ssh.html"
 }

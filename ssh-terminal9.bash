@@ -56,7 +56,7 @@ _terminal9_ssh_write_cleanup_manifest() {
     temporary=$(mktemp "$plugin_dir/.ssh-terminal-cleanup.XXXXXX") || return 1
     {
         printf 'terminal9-plugin-cleanup-v1\n'
-        printf '# version 1.4\n'
+        printf '# version 1.5\n'
         printf 'file ssh-terminal.so\n'
         printf 'file ssh-terminal-app\n'
         printf 'file test-server.py\n'

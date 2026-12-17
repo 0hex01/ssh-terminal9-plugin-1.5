@@ -1,4 +1,4 @@
-VERSION := 1.4
+VERSION := 1.5
 PKG_CONFIG := pkg-config
 GTK_VTE_CFLAGS := $(shell $(PKG_CONFIG) --cflags gtk+-3.0 vte-2.91 gmodule-2.0)
 GTK_VTE_LIBS := $(shell $(PKG_CONFIG) --libs gtk+-3.0 vte-2.91 gmodule-2.0)

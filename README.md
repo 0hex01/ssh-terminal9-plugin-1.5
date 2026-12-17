@@ -1,4 +1,4 @@
-# terminal9-SSH 1.4
+# terminal9-SSH 1.5
 
 A PuTTY-style multi-protocol terminal for [Terminal9](https://0hex01.neocities.org),
 implemented as a native plugin (`ssh-terminal.so`) and a standalone app
@@ -189,7 +189,7 @@ plugin "$(npm root -g)/@0hex01/ssh-terminal9-plugin/ssh-terminal9.bash"
 on the system path:
 
 ```sh
-sudo dpkg -i ssh-terminal_1.4_amd64.deb
+sudo dpkg -i ssh-terminal_1.5_amd64.deb
 ssh-terminal
 ```
 
@@ -197,7 +197,7 @@ ssh-terminal
 without Terminal9:
 
 ```sh
-cd path/to/ssh-terminal9-plugin-1.4
+cd path/to/ssh-terminal9-plugin-1.5
 make                      # ssh-terminal.so + ssh-terminal-app
 ./ssh-terminal-app                          # standalone
 ./ssh-terminal-app user@example.com:2222    # auto-connect

@@ -1,0 +1,7 @@
+Package: ssh-terminal
+Version: 1.5
+Architecture: amd64
+Maintainer: 0hex01 (Michael McClure)
+Depends: libgtk-3-0, libvte-2.91-0
+Description: PuTTY-style multi-protocol terminal for Terminal9
+ Standalone app plus the Terminal9 native plugin.
