@@ -149,6 +149,19 @@ Bundled saved sessions (`ssh open` lists them):
 
 ## Install
 
+### From the tarball
+
+Download and extract the install bundle, then inside any Terminal9 pane
+run `plugin` with the path to `ssh-terminal9.bash`:
+
+```sh
+wget https://github.com/0hex01/ssh-terminal9-plugin-1.5/raw/main/ssh-terminal9-1.5.tar.gz -O ssh-terminal9-1.5.tar.gz
+tar -xzf ssh-terminal9-1.5.tar.gz
+plugin path/to/ssh-terminal9-1.5/ssh-terminal9.bash
+```
+
+### From the source tree
+
 **Terminal9 plugin** — inside any Terminal9 pane, run `plugin` with the
 path to `ssh-terminal9.bash`:
 
