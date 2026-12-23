@@ -158,6 +158,7 @@ run `plugin` with the path to `ssh-terminal9.bash`:
 wget https://github.com/0hex01/ssh-terminal9-plugin-1.5/raw/main/ssh-terminal9-1.5.tar.gz -O ssh-terminal9-1.5.tar.gz
 tar -xzf ssh-terminal9-1.5.tar.gz
 plugin path/to/ssh-terminal9-1.5/ssh-terminal9.bash
+sshterm          # run the plugin
 ```
 
 The tarball also ships the standalone binary and the `sshterm` wrapper —
