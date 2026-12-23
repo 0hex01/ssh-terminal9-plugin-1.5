@@ -9,11 +9,11 @@ all: ssh-terminal.so ssh-terminal-app
 
 ssh-terminal.so: ssh-terminal-plugin.cpp terminal9-native-plugin.h Makefile
 	$(CXX) $(CXXFLAGS) $(GTK_VTE_CFLAGS) -shared \
-	-o $@ $< $(GTK_VTE_LIBS)
+	-o $@ $< $(GTK_VTE_LIBS) -ldl
 
 ssh-terminal-app: ssh-terminal-plugin.cpp terminal9-native-plugin.h Makefile
 	$(CXX) $(CXXFLAGS) $(GTK_VTE_CFLAGS) -DSSH_TERMINAL_STANDALONE \
-	-o $@ $< $(GTK_VTE_LIBS)
+	-o $@ $< $(GTK_VTE_LIBS) -ldl
 
 PREFIX ?= /usr/local
 
@@ -38,7 +38,7 @@ deb: ssh-terminal-app
 	    $(PKG_DIR)/usr/share/doc/ssh-terminal/README.md
 	install -Dm644 LICENSE.md \
 	    $(PKG_DIR)/usr/share/doc/ssh-terminal/copyright
-	printf 'Package: ssh-terminal\nVersion: $(VERSION)\nArchitecture: amd64\nMaintainer: 0hex01 (Michael McClure)\nDepends: libgtk-3-0, libvte-2.91-0\nDescription: PuTTY-style multi-protocol terminal for Terminal9\n Standalone app plus the Terminal9 native plugin.\n' \
+	printf 'Package: ssh-terminal\nVersion: $(VERSION)\nArchitecture: amd64\nMaintainer: 0hex01 (Michael McClure)\nDepends: libgtk-3-0, libvte-2.91-0, inetutils-telnet\nDescription: PuTTY-style multi-protocol terminal for Terminal9\n Standalone app plus the Terminal9 native plugin.\n' \
 	    > $(PKG_DIR)/DEBIAN/control
 	dpkg-deb --root-owner-group --build $(PKG_DIR) $(DEB_NAME).deb
 

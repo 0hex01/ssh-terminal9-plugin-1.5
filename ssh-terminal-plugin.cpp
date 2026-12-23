@@ -13,6 +13,7 @@
 #include <glib/gstdio.h>
 #include <gio/gunixsocketaddress.h>
 #include <netdb.h>
+#include <dlfcn.h>
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
@@ -605,10 +606,36 @@ static void on_widget_changed(GtkWidget *w, gpointer data)
 
 // ------------------------------------------------------------- tool lookup
 
+// The directory this module/app runs from, for vendored helper binaries
+// (e.g. telnet, absent on Kodachi) shipped beside it.
+static std::string module_dir()
+{
+    Dl_info info {};
+    if (dladdr(reinterpret_cast<void *>(&module_dir), &info) &&
+        info.dli_fname) {
+        g_autofree gchar *dir = g_path_get_dirname(info.dli_fname);
+        return dir;
+    }
+    return {};
+}
+
+// PATH first, then beside this module/app (vendored fallback).
+static std::string find_program(const char *name)
+{
+    if (g_autofree gchar *p = g_find_program_in_path(name))
+        return p;
+    std::string dir = module_dir();
+    if (!dir.empty()) {
+        g_autofree gchar *cand = g_build_filename(dir.c_str(), name, nullptr);
+        if (g_file_test(cand, G_FILE_TEST_IS_EXECUTABLE))
+            return cand;
+    }
+    return {};
+}
+
 bool have_binary(const char *name)
 {
-    g_autofree gchar *p = g_find_program_in_path(name);
-    return p != nullptr;
+    return !find_program(name).empty();
 }
 
 // --------------------------------------------------------- settings <-> ui
@@ -2182,7 +2209,7 @@ static void build_tcp_argv(const Settings &s,
                            std::vector<char *> &argv, const char *tool,
                            const char *desc)
 {
-    argv.push_back(const_cast<char *>(tool));
+    argv.push_back(g_strdup(tool));
     argv.push_back(g_strdup(s.host.c_str()));
     argv.push_back(g_strdup_printf("%d", s.port));
     (void)desc;
@@ -2478,14 +2505,16 @@ void connect_ssh(PluginInstance *in)
         }
         build_ssh_argv(s, argv, in, &err);
         break;
-      case PROTO_TELNET:
-        if (!have_binary("telnet")) {
+      case PROTO_TELNET: {
+        std::string telnet = find_program("telnet");
+        if (telnet.empty()) {
             in->host->show_message(
             in->window, "terminal9-SSH", "Telnet client not found (install `telnet`).");
             return;
         }
-        build_tcp_argv(s, argv, "telnet", "telnet");
+        build_tcp_argv(s, argv, telnet.c_str(), "telnet");
         break;
+      }
       case PROTO_RAW:
         if (!have_binary("nc")) {
             in->host->show_message(

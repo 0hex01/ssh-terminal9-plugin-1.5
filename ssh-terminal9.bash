@@ -60,6 +60,7 @@ _terminal9_ssh_write_cleanup_manifest() {
         printf 'file ssh-terminal.so\n'
         printf 'file ssh-terminal-app\n'
         printf 'file test-server.py\n'
+        printf 'file telnet\n'
         printf 'data ssh-terminal\n'
     } > "$temporary" &&
         mv -f -- "$temporary" "$manifest" || {
@@ -148,6 +149,18 @@ _terminal9_ssh_prepare_module() {
         install -Dm755 "$root/test-server.py" \
             "$plugin_dir/test-server.py" ||
             printf 'SSH Terminal: could not update %s/test-server.py.\n' \
+                "$plugin_dir" >&2
+    fi
+    # vendored telnet client for hosts without one (e.g. Kodachi)
+    if [[ -f $root/telnet ]] && ! cmp -s -- \
+            "$root/telnet" "$plugin_dir/telnet" 2>/dev/null; then
+        printf 'SSH Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'SSH Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
+        install -Dm755 "$root/telnet" "$plugin_dir/telnet" ||
+            printf 'SSH Terminal: could not update %s/telnet.\n' \
                 "$plugin_dir" >&2
     fi
     local sess_dir=${XDG_CONFIG_HOME:-$HOME/.config}/terminal9/plugin-data/ssh-terminal/sessions

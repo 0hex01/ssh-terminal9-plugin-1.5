@@ -77,7 +77,10 @@ equivalent real backend:
 
 SSH, Telnet, Rlogin, Serial (socat), Raw (nc), SUPDUP — matching PuTTY's
 connection-type list. Radios are insensitive when their backing tool is
-missing (`ssh`, `telnet`, `socat`, `nc`).
+missing (`ssh`, `telnet`, `socat`, `nc`). The plugin carries a vendored
+`telnet` binary (inetutils-telnet) beside the module for hosts without
+one — e.g. Kodachi, which ships `socat`/`nc`/`ssh` but no `telnet` — so
+the Telnet backend works there without installing anything.
 
 ## Saved sessions
 
