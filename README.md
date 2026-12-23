@@ -160,6 +160,10 @@ tar -xzf ssh-terminal9-1.5.tar.gz
 plugin path/to/ssh-terminal9-1.5/ssh-terminal9.bash
 ```
 
+The tarball also ships the standalone binary and the `sshterm` wrapper —
+run it straight from the extracted directory as
+`./ssh-terminal9-1.5/ssh-terminal-app` or `./ssh-terminal9-1.5/sshterm`.
+
 ### From the source tree
 
 **Terminal9 plugin** — inside any Terminal9 pane, run `plugin` with the
